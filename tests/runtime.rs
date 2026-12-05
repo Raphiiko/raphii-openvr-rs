@@ -300,6 +300,13 @@ fn simulated_runtime() {
     assert!(data.bActive && data.bChanged && data.bState);
     assert_eq!(data.activeOrigin, source.0);
     assert_eq!(data.fUpdateTime, -0.125);
+    let analog = input
+        .get_analog_action_data(action, InputValueHandle(0))
+        .unwrap()
+        .0;
+    assert!(analog.bActive);
+    assert_eq!(analog.activeOrigin, source.0);
+    assert_eq!((analog.x, analog.y), (0.25, -0.5));
     assert_eq!(input.get_action_origins(set, action).unwrap()[0], 42);
     assert_eq!(
         input
@@ -388,6 +395,10 @@ fn simulated_runtime() {
     ));
     assert!(matches!(
         new_context.input().get_digital_action_data(action, source),
+        Err(Error::InvalidInput(_))
+    ));
+    assert!(matches!(
+        new_context.input().get_analog_action_data(action, source),
         Err(Error::InvalidInput(_))
     ));
     assert!(matches!(

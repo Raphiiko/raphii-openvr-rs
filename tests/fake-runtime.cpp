@@ -296,6 +296,20 @@ static EVRInputError CALL digital(VRActionHandle_t,
   data->fUpdateTime = -0.125f;
   return static_cast<EVRInputError>(0);
 }
+static EVRInputError CALL analog(VRActionHandle_t,
+                                 InputAnalogActionData_t *data, uint32_t size,
+                                 VRInputValueHandle_t) {
+  called();
+  if (size != sizeof(*data))
+    std::abort();
+  std::memset(data, 0, size);
+  data->bActive = true;
+  data->activeOrigin = 0xfedcba9876543210ULL;
+  data->x = 0.25f;
+  data->y = -0.5f;
+  data->fUpdateTime = -0.125f;
+  return static_cast<EVRInputError>(0);
+}
 static EVRInputError CALL origins(VRActionSetHandle_t, VRActionHandle_t,
                                   VRInputValueHandle_t *data, uint32_t count) {
   called();
@@ -421,6 +435,7 @@ EXPORT uint32_t VR_InitInternal2(EVRInitError *error, EVRApplicationType type,
   input_table.GetInputSourceHandle = handle;
   input_table.UpdateActionState = update;
   input_table.GetDigitalActionData = digital;
+  input_table.GetAnalogActionData = analog;
   input_table.GetActionOrigins = origins;
   input_table.GetOriginLocalizedName = localized;
   input_table.GetOriginTrackedDeviceInfo = origin_info;
