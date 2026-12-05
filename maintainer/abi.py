@@ -11,6 +11,7 @@ fields = {
     "VREvent_Data_t": ["property", "controller", "reserved"],
     "VREvent_Property_t": ["container", "prop"],
     "InputDigitalActionData_t": ["bActive", "activeOrigin", "bState", "bChanged", "fUpdateTime"],
+    "InputAnalogActionData_t": ["bActive", "activeOrigin", "x", "y", "z", "deltaX", "deltaY", "deltaZ", "fUpdateTime"],
     "InputOriginInfo_t": ["devicePath", "trackedDeviceIndex", "rchRenderModelComponentName"],
     "InputBindingInfo_t": ["rchDevicePathName", "rchInputPathName", "rchModeName", "rchSlotName", "rchInputSourceType"],
     "VRActiveActionSet_t": ["ulActionSet", "ulRestrictedToDevice", "ulSecondaryActionSet", "unPadding", "nPriority"],

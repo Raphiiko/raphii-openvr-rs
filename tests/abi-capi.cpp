@@ -38,6 +38,16 @@ printf("InputDigitalActionData_t.activeOrigin=%zu\n", offsetof(InputDigitalActio
 printf("InputDigitalActionData_t.bState=%zu\n", offsetof(InputDigitalActionData_t, bState));
 printf("InputDigitalActionData_t.bChanged=%zu\n", offsetof(InputDigitalActionData_t, bChanged));
 printf("InputDigitalActionData_t.fUpdateTime=%zu\n", offsetof(InputDigitalActionData_t, fUpdateTime));
+printf("InputAnalogActionData_t.size=%zu\nInputAnalogActionData_t.align=%zu\n", sizeof(InputAnalogActionData_t), alignof(InputAnalogActionData_t));
+printf("InputAnalogActionData_t.bActive=%zu\n", offsetof(InputAnalogActionData_t, bActive));
+printf("InputAnalogActionData_t.activeOrigin=%zu\n", offsetof(InputAnalogActionData_t, activeOrigin));
+printf("InputAnalogActionData_t.x=%zu\n", offsetof(InputAnalogActionData_t, x));
+printf("InputAnalogActionData_t.y=%zu\n", offsetof(InputAnalogActionData_t, y));
+printf("InputAnalogActionData_t.z=%zu\n", offsetof(InputAnalogActionData_t, z));
+printf("InputAnalogActionData_t.deltaX=%zu\n", offsetof(InputAnalogActionData_t, deltaX));
+printf("InputAnalogActionData_t.deltaY=%zu\n", offsetof(InputAnalogActionData_t, deltaY));
+printf("InputAnalogActionData_t.deltaZ=%zu\n", offsetof(InputAnalogActionData_t, deltaZ));
+printf("InputAnalogActionData_t.fUpdateTime=%zu\n", offsetof(InputAnalogActionData_t, fUpdateTime));
 printf("InputOriginInfo_t.size=%zu\nInputOriginInfo_t.align=%zu\n", sizeof(InputOriginInfo_t), alignof(InputOriginInfo_t));
 printf("InputOriginInfo_t.devicePath=%zu\n", offsetof(InputOriginInfo_t, devicePath));
 printf("InputOriginInfo_t.trackedDeviceIndex=%zu\n", offsetof(InputOriginInfo_t, trackedDeviceIndex));

@@ -51,7 +51,7 @@ Dropping the last context shuts down the OpenVR session. A missing native librar
 | `context.system()` | Device properties, classes, roles, activity, poses and events |
 | `context.settings()` | Read and write float, boolean, integer and string settings; remove keys and sections |
 | `context.overlays()` | Create and destroy overlays; set pixels, transforms, width, opacity, sort order and visibility |
-| `context.input()` | Load action manifests, update actions, read digital input, inspect bindings and open the binding editor |
+| `context.input()` | Load action manifests, update actions, read digital and analog input, inspect bindings and open the binding editor |
 | `context.applications()` | Register and remove application manifests; check registration |
 
 There is no safe compositor or graphics-submission API. The `raw` module exposes all 24 SDK function tables; calling them requires `unsafe`. Enum values use integer newtypes, so callers must handle values they do not recognize.
