@@ -138,6 +138,16 @@ impl System<'_> {
             Ok(poses)
         })
     }
+    /// The DXGI adapter index (for `IDXGIFactory::EnumAdapters`) of the GPU the runtime renders
+    /// on, or `None` when the runtime doesn't name one.
+    pub fn get_dxgi_output_info(&self) -> Result<Option<u32>> {
+        self.0.with(|s| {
+            let table = s.system.as_ref().map_err(Clone::clone)?;
+            let mut index = -1;
+            unsafe { function!(table, GetDXGIOutputInfo)(&mut index) };
+            Ok(u32::try_from(index).ok())
+        })
+    }
     pub fn poll_next_event(&self) -> Result<Option<VREvent>> {
         self.0.with(|s| {
             let table = s.system.as_ref().map_err(Clone::clone)?;

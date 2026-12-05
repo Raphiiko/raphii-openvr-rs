@@ -209,6 +209,29 @@ static EVROverlayError CALL overlay_float(VROverlayHandle_t value, float) {
 static EVROverlayError CALL overlay_sort(VROverlayHandle_t value, uint32_t) {
   return destroy_overlay(value);
 }
+static EVROverlayError CALL overlay_flag(VROverlayHandle_t value, VROverlayFlags flag,
+                                        bool enabled) {
+  if (flag != (1 << 21) || !enabled)
+    return static_cast<EVROverlayError>(1);
+  return destroy_overlay(value);
+}
+static EVROverlayError CALL overlay_absolute(VROverlayHandle_t value,
+                                             ETrackingUniverseOrigin origin,
+                                             HmdMatrix34_t *matrix) {
+  if (origin != 1 || matrix->m[1][3] != 1.5f)
+    std::abort();
+  return destroy_overlay(value);
+}
+static EVROverlayError CALL overlay_texture(VROverlayHandle_t value, Texture_t *texture) {
+  if (texture->handle != reinterpret_cast<void *>(0x1234) || texture->eType != 0 ||
+      texture->eColorSpace != 0)
+    std::abort();
+  return destroy_overlay(value);
+}
+static void CALL dxgi_output(int32_t *index) {
+  called();
+  *index = 2;
+}
 static EVROverlayError CALL overlay_from_file(VROverlayHandle_t value, char *path) {
   if (std::strcmp(path, "overlay.png"))
     return static_cast<EVROverlayError>(1);
@@ -367,6 +390,7 @@ EXPORT uint32_t VR_InitInternal2(EVRInitError *error, EVRApplicationType type,
   system_table.GetUint64TrackedDeviceProperty = uint_property;
   system_table.GetDeviceToAbsoluteTrackingPose = poses;
   system_table.PollNextEvent = event;
+  system_table.GetDXGIOutputInfo = dxgi_output;
   settings_table.GetFloat = mode == 6 ? nullptr : get_float;
   settings_table.SetFloat = set_float;
   settings_table.GetBool = get_bool;
@@ -382,6 +406,9 @@ EXPORT uint32_t VR_InitInternal2(EVRInitError *error, EVRApplicationType type,
   overlay_table.SetOverlayAlpha = overlay_float;
   overlay_table.SetOverlayWidthInMeters = overlay_float;
   overlay_table.SetOverlaySortOrder = overlay_sort;
+  overlay_table.SetOverlayFlag = overlay_flag;
+  overlay_table.SetOverlayTransformAbsolute = overlay_absolute;
+  overlay_table.SetOverlayTexture = overlay_texture;
   overlay_table.SetOverlayFromFile = overlay_from_file;
   overlay_table.ShowOverlay = overlay_show;
   overlay_table.HideOverlay = overlay_hide;
