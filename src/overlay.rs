@@ -77,6 +77,62 @@ impl Overlays<'_> {
     setter!(set_width, SetOverlayWidthInMeters, f32);
     setter!(set_sort_order, SetOverlaySortOrder, u32);
 
+    pub fn set_flag(
+        &self,
+        overlay: OverlayHandle,
+        flag: raw::VROverlayFlags,
+        enabled: bool,
+    ) -> Result<()> {
+        self.0.with(|s| {
+            overlay.validate(s.id)?;
+            let table = s.overlay.as_ref().map_err(Clone::clone)?;
+            check(
+                "overlay",
+                unsafe { function!(table, SetOverlayFlag)(overlay.id, flag, enabled) }.0 as u32,
+            )
+        })
+    }
+    pub fn set_transform_absolute(
+        &self,
+        overlay: OverlayHandle,
+        origin: raw::ETrackingUniverseOrigin,
+        matrix: &Matrix3x4,
+    ) -> Result<()> {
+        let mut matrix = raw::HmdMatrix34_t { m: matrix.0 };
+        self.0.with(|s| {
+            overlay.validate(s.id)?;
+            let table = s.overlay.as_ref().map_err(Clone::clone)?;
+            check(
+                "overlay",
+                unsafe {
+                    function!(table, SetOverlayTransformAbsolute)(overlay.id, origin, &mut matrix)
+                }
+                .0 as u32,
+            )
+        })
+    }
+    /// Shows a GPU texture on the overlay.
+    ///
+    /// # Safety
+    ///
+    /// `texture.handle` must point to a live texture of `texture.eType` that stays valid for the
+    /// whole call. For DirectX it is an `ID3D11Texture2D*` on the adapter the runtime renders on.
+    pub unsafe fn set_texture(
+        &self,
+        overlay: OverlayHandle,
+        texture: &raw::Texture_t,
+    ) -> Result<()> {
+        let mut texture = *texture;
+        self.0.with(|s| {
+            overlay.validate(s.id)?;
+            let table = s.overlay.as_ref().map_err(Clone::clone)?;
+            check(
+                "overlay",
+                unsafe { function!(table, SetOverlayTexture)(overlay.id, &mut texture) }.0 as u32,
+            )
+        })
+    }
+
     pub fn set_visibility(&self, overlay: OverlayHandle, visible: bool) -> Result<()> {
         self.0.with(|s| {
             overlay.validate(s.id)?;

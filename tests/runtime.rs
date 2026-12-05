@@ -226,6 +226,7 @@ fn simulated_runtime() {
             .is(raw::EVREventType::VREvent_Quit)
     );
     assert!(system.poll_next_event().unwrap().is_none());
+    assert_eq!(system.get_dxgi_output_info().unwrap(), Some(2));
 
     let overlay = context.overlays();
     assert!(overlay.create_overlay("bad\0key", "name").is_err());
@@ -250,6 +251,27 @@ fn simulated_runtime() {
     overlay.set_opacity(handle, 0.8).unwrap();
     overlay.set_width(handle, 1.0).unwrap();
     overlay.set_sort_order(handle, 200).unwrap();
+    overlay
+        .set_flag(handle, raw::VROverlayFlags::IsPremultiplied, true)
+        .unwrap();
+    assert!(
+        overlay
+            .set_flag(handle, raw::VROverlayFlags::NoBackside, true)
+            .is_err()
+    );
+    overlay
+        .set_transform_absolute(
+            handle,
+            raw::ETrackingUniverseOrigin::TrackingUniverseStanding,
+            &Matrix3x4([[1., 0., 0., 0.], [0., 1., 0., 1.5], [0., 0., 1., -0.5]]),
+        )
+        .unwrap();
+    let texture = raw::Texture_t {
+        handle: 0x1234 as *mut _,
+        eType: raw::ETextureType::TextureType_DirectX,
+        eColorSpace: raw::EColorSpace::ColorSpace_Auto,
+    };
+    unsafe { overlay.set_texture(handle, &texture) }.unwrap();
     overlay.set_visibility(handle, true).unwrap();
     assert!(overlay.is_dashboard_visible().unwrap());
     overlay.set_visibility(handle, false).unwrap();
