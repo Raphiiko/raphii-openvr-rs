@@ -136,6 +136,47 @@ fn main() {
         std::mem::offset_of!(InputDigitalActionData_t, fUpdateTime)
     );
     println!(
+        "InputAnalogActionData_t.size={}\nInputAnalogActionData_t.align={}",
+        size_of::<InputAnalogActionData_t>(),
+        align_of::<InputAnalogActionData_t>()
+    );
+    println!(
+        "InputAnalogActionData_t.bActive={}",
+        std::mem::offset_of!(InputAnalogActionData_t, bActive)
+    );
+    println!(
+        "InputAnalogActionData_t.activeOrigin={}",
+        std::mem::offset_of!(InputAnalogActionData_t, activeOrigin)
+    );
+    println!(
+        "InputAnalogActionData_t.x={}",
+        std::mem::offset_of!(InputAnalogActionData_t, x)
+    );
+    println!(
+        "InputAnalogActionData_t.y={}",
+        std::mem::offset_of!(InputAnalogActionData_t, y)
+    );
+    println!(
+        "InputAnalogActionData_t.z={}",
+        std::mem::offset_of!(InputAnalogActionData_t, z)
+    );
+    println!(
+        "InputAnalogActionData_t.deltaX={}",
+        std::mem::offset_of!(InputAnalogActionData_t, deltaX)
+    );
+    println!(
+        "InputAnalogActionData_t.deltaY={}",
+        std::mem::offset_of!(InputAnalogActionData_t, deltaY)
+    );
+    println!(
+        "InputAnalogActionData_t.deltaZ={}",
+        std::mem::offset_of!(InputAnalogActionData_t, deltaZ)
+    );
+    println!(
+        "InputAnalogActionData_t.fUpdateTime={}",
+        std::mem::offset_of!(InputAnalogActionData_t, fUpdateTime)
+    );
+    println!(
         "InputOriginInfo_t.size={}\nInputOriginInfo_t.align={}",
         size_of::<InputOriginInfo_t>(),
         align_of::<InputOriginInfo_t>()

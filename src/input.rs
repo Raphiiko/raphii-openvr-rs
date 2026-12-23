@@ -34,6 +34,7 @@ impl ActiveActionSet {
     }
 }
 pub struct DigitalActionData(pub raw::InputDigitalActionData_t);
+pub struct AnalogActionData(pub raw::InputAnalogActionData_t);
 pub struct OriginInfo(pub raw::InputOriginInfo_t);
 
 #[derive(Clone, Copy)]
@@ -146,6 +147,30 @@ impl Input<'_> {
                 .0 as u32,
             )?;
             Ok(DigitalActionData(data))
+        })
+    }
+    pub fn get_analog_action_data(
+        &self,
+        action: ActionHandle,
+        restrict: InputValueHandle,
+    ) -> Result<AnalogActionData> {
+        self.0.with(|s| {
+            validate(action.1, s.id)?;
+            let table = s.input.as_ref().map_err(Clone::clone)?;
+            let mut data = raw::InputAnalogActionData_t::default();
+            check(
+                "input",
+                unsafe {
+                    function!(table, GetAnalogActionData)(
+                        action.0,
+                        &mut data,
+                        std::mem::size_of_val(&data) as u32,
+                        restrict.0,
+                    )
+                }
+                .0 as u32,
+            )?;
+            Ok(AnalogActionData(data))
         })
     }
     pub fn get_action_origins(
